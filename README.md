@@ -23,3 +23,5 @@ curl -H "x-correlation-id: exam-FA23-BCS-040" http://localhost:3000/api/health
 
 Set `API_BASE_URL`, `NEXTAUTH_URL`, and `NEXTAUTH_SECRET` in Vercel project settings. The backend must be hosted at a public HTTPS URL. Submit the GitHub and Vercel URLs and screenshots alongside this repository.
 
+The `backend/` folder contains the supplied .NET 8 midterm API adapted for container hosting. Its Dockerfile listens on `PORT`. For a classroom demo, its SQLite database is placed in `/tmp`; this is ephemeral on serverless platforms and should be replaced with durable database storage if bookings must survive instance restarts.
+
