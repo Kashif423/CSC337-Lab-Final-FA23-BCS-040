@@ -25,5 +25,5 @@ Set `API_BASE_URL`, `NEXTAUTH_URL`, and `NEXTAUTH_SECRET` in Vercel project sett
 
 The submitted frontend is live at https://csc337-lab-final-fa23-bcs-040.vercel.app/ and its API is live at https://csc337-lab-final-api-fa23-bcs-040.vercel.app/. Production environment variables are configured on Vercel. `evidence/public-booking.png` shows a booking made on the public frontend.
 
-The `backend/` folder contains the supplied .NET 8 midterm API adapted for container hosting. Its Dockerfile listens on `PORT`. For a classroom demo, its SQLite database is placed in `/tmp`; this is ephemeral on serverless platforms and should be replaced with durable database storage if bookings must survive instance restarts.
+The `backend/` folder contains the supplied .NET 8 midterm API adapted for container hosting. Its Dockerfile listens on `PORT`. Production uses a managed Neon Postgres database through `DATABASE_URL`; local development falls back to SQLite. Postgres preserves bookings across API instance restarts.
 

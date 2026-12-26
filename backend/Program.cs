@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
@@ -14,8 +15,31 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddMemoryCache();
 builder.Services.AddSignalR();
-builder.Services.AddDbContext<AppDbContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+var databaseUrl = builder.Configuration["DATABASE_URL"];
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    if (string.IsNullOrWhiteSpace(databaseUrl))
+    {
+        options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+        return;
+    }
+
+    var uri = new Uri(databaseUrl);
+    var credentials = Uri.UnescapeDataString(uri.UserInfo).Split(':', 2);
+    if (credentials.Length != 2)
+        throw new InvalidOperationException("DATABASE_URL must contain a database user and password.");
+    var connection = new NpgsqlConnectionStringBuilder
+    {
+        Host = uri.Host,
+        Port = uri.IsDefaultPort ? 5432 : uri.Port,
+        Database = uri.AbsolutePath.TrimStart('/'),
+        Username = credentials[0],
+        Password = credentials[1],
+        SslMode = SslMode.Require,
+        MaxPoolSize = 5
+    };
+    options.UseNpgsql(connection.ConnectionString);
+});
 
 var jwtKey = builder.Configuration["Jwt:Key"]!;
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

@@ -1,0 +1,14 @@
+Production persistence check
+============================
+Managed database: Neon Postgres (Vercel integration)
+API: https://csc337-lab-final-api-fa23-bcs-040.vercel.app
+Frontend: https://csc337-lab-final-fa23-bcs-040.vercel.app
+
+1. Started the .NET API locally with the production DATABASE_URL.
+2. Created loan ID 1, stopped the API process, restarted it, and confirmed loan ID 1 remained with quantity 1.
+3. Deployed the Postgres-backed API to Vercel.
+4. Public health reported healthy with API dependency up.
+5. Signed in on the public frontend and created a booking: HTTP 201; dashboard count increased from 1 to 2.
+6. A separate public API request returned two persisted student loans, newest loan ID 2.
+
+Database credentials and signing secrets are stored in Vercel environment variables, not in this repository.
