@@ -1,0 +1,10 @@
+
+> campus-resource-final@0.1.0 test
+> jest --runInBand
+
+
+Test Suites: 2 passed, 2 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        11.255 s
+Ran all test suites.

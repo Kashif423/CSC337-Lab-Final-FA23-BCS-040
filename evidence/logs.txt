@@ -1,0 +1,8 @@
+Request: curl -H "x-correlation-id: exam-FA23-BCS-040" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-040
+{"status":"healthy","dependencies":{"api":"up"}}
+
+Server stdout for the same request:
+{"level":30,"time":1798316925677,"pid":15212,"hostname":"DESKTOP-ID17P0J","correlationId":"exam-FA23-BCS-040","path":"/api/health","msg":"health request received"}
+{"level":30,"time":1798316926151,"pid":15212,"hostname":"DESKTOP-ID17P0J","correlationId":"exam-FA23-BCS-040","api":"up","msg":"dependency check finished"}

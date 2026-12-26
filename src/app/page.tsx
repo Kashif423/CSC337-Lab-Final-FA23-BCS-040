@@ -1,0 +1,3 @@
+import Link from "next/link";
+export default function Home() { return <section className="max-w-3xl"><p className="font-semibold uppercase tracking-wider text-teal-700">Campus services</p><h1 className="mt-4 text-5xl font-bold tracking-tight">Borrow the equipment you need.</h1><p className="mt-5 text-lg text-slate-600">Explore available lab equipment, request a loan, and follow its status from one place.</p><div className="mt-8 flex gap-4"><Link className="rounded-lg bg-teal-700 px-5 py-3 font-semibold text-white" href="/resources">Browse equipment</Link><Link className="rounded-lg border px-5 py-3 font-semibold" href="/dashboard">My loans</Link></div></section>; }
+
